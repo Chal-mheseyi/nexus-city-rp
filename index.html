@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080711">
+<title>NEXUS CITY RP | Official Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --bg:#080711;
+ --purple:#a855f7;
+ --blue:#6366f1;
+ --border:rgba(255,255,255,.13);
+ --muted:#9994aa;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);color:white;
+ font-family:Poppins,sans-serif;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:radial-gradient(ellipse at 15% 10%,#42146b,transparent 45%),
+ radial-gradient(ellipse at 85% 65%,#171b65,transparent 45%),#080711;
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:-1;
+ pointer-events:none;opacity:.1;
+ background-image:radial-gradient(#fff 1px,transparent 1px);
+ background-size:35px 35px;
+}
+nav{
+ position:sticky;top:12px;z-index:100;
+ width:92%;max-width:1250px;margin:15px auto;
+ padding:14px 22px;display:flex;
+ justify-content:space-between;align-items:center;
+ background:#100e1bd9;border:1px solid var(--border);
+ border-radius:18px;backdrop-filter:blur(25px);
+ box-shadow:0 10px 40px #0007,inset 0 1px #ffffff20;
+}
+.logo{font-family:Orbitron;font-weight:900;font-size:20px;letter-spacing:2px}
+.logo span{color:var(--purple)}
+.navlinks{display:flex;gap:25px}
+.navlinks a{color:#aaa;text-decoration:none;font-size:11px;transition:.3s}
+.navlinks a:hover{color:white}
+.menu{display:none;background:none;border:0;color:white;font-size:25px}
+.btn{
+ display:inline-flex;justify-content:center;align-items:center;
+ gap:8px;padding:14px 22px;border-radius:12px;
+ text-decoration:none;font-size:11px;font-weight:700;
+ letter-spacing:1px;transition:.3s;cursor:pointer;
+}
+.primary{
+ color:white;background:linear-gradient(130deg,#a855f7,#6841d9,#4f46e5);
+ border:1px solid #ffffff55;
+ box-shadow:0 8px 30px #9333ea55,inset 0 1px #ffffff90;
+}
+.glass{
+ color:white;background:linear-gradient(145deg,#ffffff18,#ffffff04);
+ border:1px solid #ffffff25;
+ box-shadow:inset 0 1px #ffffff30;
+ backdrop-filter:blur(15px);
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 12px 35px #9333ea55}
+.hero{
+ min-height:620px;padding:100px 20px;
+ display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.hero-content{max-width:900px}
+.pill{
+ display:inline-block;padding:9px 19px;border-radius:50px;
+ border:1px solid #a855f755;background:#a855f71a;
+ color:#d8b4fe;font-size:10px;letter-spacing:3px;margin-bottom:28px;
+}
+.hero h1{
+ font-family:Orbitron;font-weight:900;
+ font-size:clamp(40px,8vw,85px);letter-spacing:3px;
+ background:linear-gradient(120deg,#fff,#d8b4fe,#818cf8,#fff);
+ background-size:200%;-webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+ animation:shine 6s linear infinite;
+}
+@keyframes shine{to{background-position:200%}}
+.hero h2{font-family:Orbitron;color:#c084fc;letter-spacing:8px;font-size:18px}
+.hero p{max-width:570px;margin:25px auto 32px;color:#aaa5b8;font-size:13px;line-height:2}
+.buttons{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
+.stats{
+ width:90%;max-width:1050px;margin:0 auto 110px;
+ display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
+}
+.stat,.card,.panel{
+ background:linear-gradient(145deg,#ffffff12,#ffffff03);
+ border:1px solid var(--border);
+ box-shadow:inset 0 1px #ffffff20,0 10px 35px #0003;
+ backdrop-filter:blur(20px);
+}
+.stat{padding:28px 12px;text-align:center;border-radius:18px;transition:.3s}
+.stat:hover,.card:hover{transform:translateY(-6px);border-color:#a855f799}
+.stat h2{font-family:Orbitron;color:#c084fc;font-size:27px}
+.stat p{font-size:10px;letter-spacing:2px;color:#999;margin-top:8px}
+section{width:90%;max-width:1150px;margin:0 auto 110px}
+.heading{text-align:center;margin-bottom:40px}
+.heading small{color:#c084fc;letter-spacing:4px;font-size:10px}
+.heading h2{font-family:Orbitron;font-size:clamp(22px,4vw,32px);margin-top:12px}
+.heading p{color:var(--muted);font-size:12px;margin-top:12px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:28px;min-height:190px;border-radius:20px;transition:.3s}
+.icon{font-size:28px;margin-bottom:18px}
+.card h3{font-size:14px;margin-bottom:10px}
+.card p{font-size:11px;color:#9994aa;line-height:1.9}
+.server-panel{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.panel{padding:28px;border-radius:20px}
+.panel h3{font-family:Orbitron;font-size:15px;margin-bottom:22px}
+.info{
+ display:flex;justify-content:space-between;gap:12px;
+ padding:14px 0;border-bottom:1px solid #ffffff12;font-size:12px;
+}
+.info span:first-child{color:#999}
+.info span:last-child{color:#d8b4fe;text-align:right;overflow-wrap:anywhere}
+.ip{
+ padding:14px;margin-top:20px;background:#0005;
+ border:1px solid #ffffff15;border-radius:12px;
+ display:flex;justify-content:space-between;align-items:center;gap:10px;
+ font-size:12px;
+}
+.copy{
+ background:linear-gradient(135deg,#9333ea,#6366f1);
+ border:0;border-radius:8px;color:white;padding:9px 13px;
+ cursor:pointer;font-weight:bold;
+}
+.status-row{
+ display:flex;align-items:center;gap:10px;
+ padding:13px 0;font-size:12px;
+}
+.dot{width:9px;height:9px;border-radius:50%;background:#999;flex-shrink:0}
+.dot.online{background:#22c55e;box-shadow:0 0 12px #22c55e}
+.dot.offline{background:#ef4444;box-shadow:0 0 12px #ef4444}
+.dot.waiting{background:#eab308}
+.status-text{font-weight:700}
+.panel-note{font-size:10px;color:#888;margin-top:14px;line-height:1.8}
+.download-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.download-card{
+ padding:28px;border-radius:20px;
+ background:linear-gradient(145deg,#ffffff12,#ffffff03);
+ border:1px solid var(--border);transition:.3s;
+}
+.download-card:hover{transform:translateY(-5px);border-color:#a855f788}
+.download-card .icon{font-size:30px}
+.download-card h3{font-size:15px;margin-bottom:10px}
+.download-card p{font-size:11px;color:#999;line-height:1.9;margin-bottom:20px}
+.download-box{
+ padding:55px 25px;border-radius:25px;text-align:center;
+ background:radial-gradient(ellipse at top,#9333ea44,transparent 70%),
+ linear-gradient(135deg,#ffffff10,#ffffff03);
+ border:1px solid #ffffff22;
+ box-shadow:inset 0 1px #ffffff30,0 20px 60px #0005;
+}
+.download-box h2{font-family:Orbitron;font-size:clamp(22px,5vw,38px)}
+.download-box p{color:#aaa;font-size:12px;margin:17px auto 28px}
+.community{
+ text-align:center;padding:50px 20px;border-radius:22px;
+ border:1px solid var(--border);
+ background:linear-gradient(140deg,#5865f222,#9333ea20);
+}
+.community h2{font-family:Orbitron;font-size:25px}
+.community p{color:#aaa;font-size:12px;margin:15px auto 25px}
+footer{
+ padding:35px 20px;text-align:center;border-top:1px solid #ffffff12;
+ color:#777;font-size:10px;letter-spacing:1px;line-height:2;
+}
+footer span{color:#c084fc}
+@media(max-width:750px){
+ .navlinks{
+  display:none;position:absolute;top:70px;left:0;width:100%;
+  padding:22px;border-radius:15px;background:#121020f5;
+  border:1px solid var(--border);flex-direction:column;gap:22px;
+ }
+ .navlinks.show{display:flex}
+ .menu{display:block}
+ nav .nav-join{display:none}
+ .hero{min-height:540px}
+ .stats{grid-template-columns:1fr;margin-top:0}
+ .features{grid-template-columns:1fr}
+ .server-panel{grid-template-columns:1fr}
+ .download-grid{grid-template-columns:1fr}
+ .hero h1{letter-spacing:1px}
+ .ip{font-size:10px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="logo">NEXUS<span>.</span></div>
+ <div class="navlinks" id="navlinks">
+  <a href="#home">HOME</a>
+  <a href="#features">FEATURES</a>
+  <a href="#server">SERVER</a>
+  <a href="#downloads">DOWNLOADS</a>
+  <a href="#community">COMMUNITY</a>
+ </div>
+ <a href="#downloads" class="btn primary nav-join">PLAY NOW ↗</a>
+ <button class="menu" onclick="toggleMenu()">☰</button>
+</nav>
+
+<div class="hero" id="home">
+ <div class="hero-content">
+  <div class="pill">✦ WELCOME TO A NEW ERA OF ROLEPLAY ✦</div>
+  <h1>NEXUS CITY</h1>
+  <h2>ROLEPLAY</h2>
+  <p>
+   Your story. Your choices. Your city.
+   Create your identity, build your reputation
+   and write your own story in a world of possibilities.
+  </p>
+  <div class="buttons">
+   <a href="#downloads" class="btn primary">DOWNLOAD GAME ↗</a>
+   <a href="https://discord.gg/AcF8TaWuq" target="_blank" class="btn glass">JOIN DISCORD</a>
+  </div>
+ </div>
+</div>
+
+<div class="stats">
+ <div class="stat"><h2>24/7</h2><p>ROLEPLAY WORLD</p></div>
+ <div class="stat"><h2>∞</h2><p>ENDLESS POSSIBILITIES</p></div>
+ <div class="stat"><h2>NG</h2><p>NIGERIAN COMMUNITY</p></div>
+</div>
+
+<section id="features">
+ <div class="heading">
+  <small>DISCOVER THE EXPERIENCE</small>
+  <h2>EXPLORE NEXUS</h2>
+  <p>Everything you need to create your own story.</p>
+ </div>
+ <div class="features">
+  <div class="card"><div class="icon">🌆</div><h3>OPEN WORLD</h3><p>Explore the city, discover locations and experience an immersive environment.</p></div>
+  <div class="card"><div class="icon">🚔</div><h3>LAW ENFORCEMENT</h3><p>Join law enforcement and contribute to maintaining order in the city.</p></div>
+  <div class="card"><div class="icon">💼</div><h3>CAREER SYSTEM</h3><p>Build your career, develop your character and create your future.</p></div>
+  <div class="card"><div class="icon">🏎️</div><h3>VEHICLE SYSTEM</h3><p>Discover vehicles and explore the streets of Nexus.</p></div>
+  <div class="card"><div class="icon">🏠</div><h3>PROPERTY SYSTEM</h3><p>Own properties and establish your place in the city.</p></div>
+  <div class="card"><div class="icon">👥</div><h3>COMMUNITY</h3><p>Meet new players, make connections and build memorable experiences.</p></div>
+ </div>
+</section>
+
+<section id="server">
+ <div class="heading">
+  <small>CONNECT WITH US</small>
+  <h2>SERVER INFORMATION</h2>
+  <p>Everything you need to join Nexus City RP.</p>
+ </div>
+
+ <div class="server-panel">
+  <div class="panel">
+   <h3>SERVER DETAILS</h3>
+   <div class="info"><span>Server Name</span><span>NEXUS CITY RP</span></div>
+   <div class="info"><span>Platform</span><span>SA-MP MOBILE</span></div>
+   <div class="info"><span>Address</span><span>188.165.192.24:6009</span></div>
+
+   <div class="status-row">
+    <span class="dot waiting" id="statusDot"></span>
+    <span class="status-text" id="statusText">CHECKING SERVER...</span>
+   </div>
+   <div class="info"><span>Players Online</span><span id="players">-- / --</span></div>
+   <div class="info"><span>Game Mode</span><span id="gamemode">--</span></div>
+
+   <div class="ip">
+    <span>188.165.192.24:6009</span>
+    <button class="copy" onclick="copyIP()">COPY IP</button>
+   </div>
+   <p class="panel-note" id="lastChecked">Checking public server directory...</p>
+  </div>
+
+  <div class="panel">
+   <h3>READY TO JOIN?</h3>
+   <p style="font-size:12px;color:#aaa;line-height:2;margin-bottom:20px">
+    Get the official launcher and required modpack
+    to prepare for your Nexus City adventure.
+   </p>
+   <a class="btn primary" style="width:100%;margin-bottom:12px"
+    href="https://www.mediafire.com/file/fcxgn8ol5g7cvoc/NEXUS_CITY_1.0.0.apk/file" target="_blank">
+    DOWNLOAD LAUNCHER ↗
+   </a>
+   <a class="btn glass" style="width:100%"
+    href="https://www.mediafire.com/file/mam4q31klcd8qxk/NEXUSCITY🎮🕹️🇳🇬.7z/file" target="_blank">
+    DOWNLOAD MODPACK ↗
+   </a>
+  </div>
+ </div>
+</section>
+
+<section id="downloads">
+ <div class="heading">
+  <small>GET EVERYTHING YOU NEED</small>
+  <h2>DOWNLOAD CENTER</h2>
+  <p>Official Nexus City RP downloads.</p>
+ </div>
+
+ <div class="download-grid">
+  <div class="download-card">
+   <div class="icon">📱</div>
+   <h3>NEXUS CITY LAUNCHER</h3>
+   <p>Version 1.0.0 · Android APK<br>Get the official Nexus City mobile launcher.</p>
+   <a href="https://www.mediafire.com/file/fcxgn8ol5g7cvoc/NEXUS_CITY_1.0.0.apk/file"
+    target="_blank" class="btn primary">DOWNLOAD APK ↗</a>
+  </div>
+
+  <div class="download-card">
+   <div class="icon">🎮</div>
+   <h3>NEXUS CITY MODPACK</h3>
+   <p>Official game files · MediaFire<br>Download the required Nexus City modpack.</p>
+   <a href="https://www.mediafire.com/file/mam4q31klcd8qxk/NEXUSCITY🎮🕹️🇳🇬.7z/file"
+    target="_blank" class="btn primary">DOWNLOAD MODPACK ↗</a>
+  </div>
+ </div>
+</section>
+
+<section id="community">
+ <div class="community">
+  <div class="pill">THE NEXUS COMMUNITY</div>
+  <h2>JOIN THE COMMUNITY</h2>
+  <p>Stay connected, receive updates and become part of Nexus City RP.</p>
+  <a href="https://discord.gg/AcF8TaWuq" target="_blank" class="btn primary">
+   JOIN OUR DISCORD ↗
+  </a>
+ </div>
+</section>
+
+<footer>
+ <div class="logo">NEXUS<span>.</span></div>
+ <br>
+ © 2026 NEXUS CITY RP. ALL RIGHTS RESERVED.
+ <br>BUILT FOR THE COMMUNITY.
+ <br>
+ <a href="https://www.samp.directory/" target="_blank"
+ style="color:#777;text-decoration:none">Server status data via samp.directory</a>
+</footer>
+
+<script>
+const SERVER_IP = "188.165.192.24";
+const SERVER_PORT = "6009";
+
+function toggleMenu(){
+ document.getElementById("navlinks").classList.toggle("show");
+}
+
+document.querySelectorAll(".navlinks a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("navlinks").classList.remove("show");
+ });
+});
+
+async function copyIP(){
+ const ip = SERVER_IP + ":" + SERVER_PORT;
+ try{
+  await navigator.clipboard.writeText(ip);
+  document.querySelector(".copy").textContent="COPIED!";
+ }catch(e){
+  prompt("Copy server IP:",ip);
+ }
+ setTimeout(()=>{
+  document.querySelector(".copy").textContent="COPY IP";
+ },2000);
+}
+
+async function updateServerStatus(){
+ const dot=document.getElementById("statusDot");
+ const status=document.getElementById("statusText");
+ const players=document.getElementById("players");
+ const mode=document.getElementById("gamemode");
+ const checked=document.getElementById("lastChecked");
+
+ dot.className="dot waiting";
+ status.textContent="CHECKING SERVER...";
+
+ try{
+  const url=`https://samp.directory/api/v1/servers/${SERVER_IP}/${SERVER_PORT}`;
+  const response=await fetch(url);
+
+  if(response.status===404){
+   dot.className="dot waiting";
+   status.textContent="NOT LISTED";
+   players.textContent="-- / --";
+   mode.textContent="--";
+   checked.textContent="Server not found in the public directory. This does not confirm that it is offline.";
+   return;
+  }
+
+  if(!response.ok) throw new Error("Directory unavailable");
+
+  const data=await response.json();
+
+  if(data.online===true){
+   dot.className="dot online";
+   status.textContent="ONLINE";
+  }else{
+   dot.className="dot offline";
+   status.textContent="OFFLINE";
+  }
+
+  players.textContent=
+   `${data.players ?? 0} / ${data.maxPlayers ?? "--"}`;
+  mode.textContent=data.gamemode || "Unknown";
+
+  checked.textContent=
+   "Directory last update: "+(data.lastUpdated || "Not provided");
+
+ }catch(error){
+  dot.className="dot waiting";
+  status.textContent="STATUS UNAVAILABLE";
+  players.textContent="-- / --";
+  mode.textContent="--";
+  checked.textContent="Could not retrieve server information. Try again later.";
+ }
+}
+
+updateServerStatus();
+setInterval(updateServerStatus,60000);
+</script>
+
+</body>
+</html>
