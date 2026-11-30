@@ -282,10 +282,32 @@ footer span{color:#c084fc}
   <a href="#server">SERVER</a>
   <a href="#downloads">DOWNLOADS</a>
   <a href="#community">COMMUNITY</a>
+  <a href="#" onclick="openAuth('login');return false">PLAYER ACCOUNT</a>
  </div>
  <a href="#" onclick="openAuth('register');return false" class="btn primary nav-join">CREATE ACCOUNT ↗</a>
  <button class="menu" onclick="toggleMenu()">☰</button>
 </nav>
+
+<div class="auth-overlay" id="authOverlay" aria-hidden="true" onclick="overlayClose(event)">
+ <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <button class="auth-close" onclick="closeAuth()" aria-label="Close">×</button>
+  <div class="auth-kicker">NEXUS CITY ROLEPLAY</div>
+  <h2 id="authTitle">PLAYER ACCESS</h2>
+  <p class="auth-sub" id="authSubtitle">Enter the city. Your next chapter starts here.</p>
+  <div class="auth-tabs">
+   <button type="button" id="loginTab" class="active" onclick="setAuthMode('login')">LOGIN</button>
+   <button type="button" id="registerTab" onclick="setAuthMode('register')">REGISTER</button>
+  </div>
+  <form id="authForm" onsubmit="previewAuth(event)">
+   <label class="auth-field" id="emailField" hidden><span>EMAIL ADDRESS</span><input type="email" id="authEmail" placeholder="you@example.com" autocomplete="email"></label>
+   <label class="auth-field"><span>PLAYER NAME / USERNAME</span><input type="text" id="authUsername" placeholder="Enter your player name" autocomplete="username" required></label>
+   <label class="auth-field"><span>PASSWORD</span><input type="password" id="authPassword" placeholder="Enter password" autocomplete="off" required></label>
+   <button type="submit" class="btn primary auth-submit" id="authSubmit">ENTER NEXUS ↗</button>
+  </form>
+  <div class="auth-feedback" id="authFeedback"></div>
+  <div class="auth-warning">PREVIEW ONLY: Player accounts are not connected yet. This demo does not send or save your details. Do not enter a real password.</div>
+ </div>
+</div>
 
 <div class="hero" id="home">
  <div class="hero-content">
@@ -487,59 +509,16 @@ document.addEventListener("keydown",event=>{
  if(event.key==="Escape") closeAuth();
 });
 
-async function updateServerStatus(){
- const dot=document.getElementById("statusDot");
- const status=document.getElementById("statusText");
- const players=document.getElementById("players");
- const mode=document.getElementById("gamemode");
- const checked=document.getElementById("lastChecked");
-
- dot.className="dot waiting";
- status.textContent="CHECKING SERVER...";
-
- try{
-  const url=`https://samp.directory/api/v1/servers/${SERVER_IP}/${SERVER_PORT}`;
-  const response=await fetch(url);
-
-  if(response.status===404){
-   dot.className="dot waiting";
-   status.textContent="NOT LISTED";
-   players.textContent="-- / --";
-   mode.textContent="--";
-   checked.textContent="Server not found in the public directory. This does not confirm that it is offline.";
-   return;
-  }
-
-  if(!response.ok) throw new Error("Directory unavailable");
-
-  const data=await response.json();
-
-  if(data.online===true){
-   dot.className="dot online";
-   status.textContent="ONLINE";
-  }else{
-   dot.className="dot offline";
-   status.textContent="OFFLINE";
-  }
-
-  players.textContent=
-   `${data.players ?? 0} / ${data.maxPlayers ?? "--"}`;
-  mode.textContent=data.gamemode || "Unknown";
-
-  checked.textContent=
-   "Directory last update: "+(data.lastUpdated || "Not provided");
-
- }catch(error){
-  dot.className="dot waiting";
-  status.textContent="STATUS UNAVAILABLE";
-  players.textContent="-- / --";
-  mode.textContent="--";
-  checked.textContent="Could not retrieve server information. Try again later.";
- }
+function updateServerStatus(){
+ document.getElementById("statusDot").className="dot waiting";
+ document.getElementById("statusText").textContent="LIVE STATUS COMING SOON";
+ document.getElementById("players").textContent="-- / 30";
+ document.getElementById("gamemode").textContent="NEXUS CITY RP";
+ document.getElementById("lastChecked").textContent="Your server is running, but live query data needs a small backend connection. No fake player count is shown.";
 }
 
 updateServerStatus();
-setInterval(updateServerStatus,60000);
+// Live status will be enabled when a secure query backend is connected.
 </script>
 
 </body>
